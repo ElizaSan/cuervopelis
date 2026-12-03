@@ -1,0 +1,1 @@
+ALTER TABLE "usuarios" ADD COLUMN "avatar" varchar(30) DEFAULT 'gato' NOT NULL;

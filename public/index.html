@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Registro de películas</title>
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+
+  <section id="acceso" class="acceso" hidden>
+    <h1>Registro de películas</h1>
+    <form id="formulario-acceso">
+      <label class="campo" id="campo-nombre" hidden>Nombre
+        <input type="text" id="acceso-nombre" autocomplete="name">
+      </label>
+      <label class="campo">Correo
+        <input type="email" id="acceso-correo" autocomplete="email" required>
+      </label>
+      <label class="campo">Contraseña
+        <input type="password" id="acceso-contrasena" autocomplete="current-password" required>
+      </label>
+      <p id="acceso-error" class="error" role="alert"></p>
+      <button type="submit" id="acceso-enviar" class="boton-principal">Entrar</button>
+      <button type="button" id="acceso-cambiar" class="enlace">¿No tienes cuenta? Crea una</button>
+    </form>
+  </section>
+
+  <main id="principal" hidden> 
+    <section id="vista-buscar">
+        <header class="barra">
+            <input type="search" id="buscador" placeholder="Buscar película o serie…" autocomplete="off">
+            
+        </header>
+      <ul id="resultados" class="resultados"></ul>
+    </section>
+
+    <section id="vista-vistas" hidden>
+      <h2 class="titulo-seccion">Vistas</h2>
+      <ul id="lista-vistas" class="resultados"></ul>
+      <p id="vistas-vacio" class="vacio" hidden>Aún no has registrado nada. Busca un título para empezar.</p>
+    </section>
+
+    <section id="vista-perfil" hidden>
+      <h2 class="titulo-seccion">Perfil</h2>
+      <form id="formulario-perfil" class="perfil">
+        <div id="perfil-avatar" class="avatar avatar-grande" aria-hidden="true"></div>
+
+        <div class="campo">Avatar
+          <div id="perfil-avatares" class="avatares" role="group" aria-label="Elige tu avatar"></div>
+        </div>
+
+        <label class="campo">Nombre
+          <input type="text" id="perfil-nombre" maxlength="100" autocomplete="name" required>
+        </label>
+
+        <div class="campo">Correo
+          <span id="perfil-correo" class="solo-lectura"></span>
+        </div>
+
+        <label class="campo">Idioma predeterminado
+          <select id="perfil-idioma"></select>
+        </label>
+
+        <p id="perfil-error" class="error" role="alert"></p>
+
+        <button type="submit" id="perfil-guardar" class="boton-principal boton-ancho">Guardar cambios</button>
+        
+      </form>
+            <h2 class="titulo-seccion">Mis grupos</h2>
+      <ul id="lista-grupos" class="grupos"></ul>
+      <p id="grupos-vacio" class="vacio" hidden>Todavía no estás en ningún grupo.</p>
+
+      <div class="perfil">
+        <form id="formulario-crear-grupo" class="bloque">
+          <h3>Crear un grupo</h3>
+          <label class="campo">Nombre
+            <input type="text" id="grupo-nombre" maxlength="100" placeholder="Ej. Nosotros dos" required>
+          </label>
+          <div class="campo">Tipo
+            <div class="chips" id="grupo-tipos">
+              <button type="button" class="chip activa" data-tipo="pareja" aria-pressed="true">Pareja</button>
+              <button type="button" class="chip" data-tipo="familia" aria-pressed="false">Familia</button>
+            </div>
+          </div>
+          <p id="crear-grupo-error" class="error" role="alert"></p>
+          <button type="submit" class="boton-principal boton-ancho">Crear grupo</button>
+        </form>
+
+        <form id="formulario-unirse" class="bloque">
+          <h3>Unirme con un código</h3>
+          <label class="campo">Código
+            <input type="text" id="codigo-grupo" placeholder="XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+          </label>
+          <p id="unirse-error" class="error" role="alert"></p>
+          <button type="submit" class="boton-secundario boton-ancho">Unirme</button>
+        </form>
+
+        <div class="bloque">
+          <button type="button" id="boton-salir" class="boton-secundario boton-ancho">Cerrar sesión</button>
+        </div>
+      </div>
+    </section>
+
+    <nav class="pestanas">
+      <button type="button" data-vista="buscar" class="activa" aria-current="page">Buscar</button>
+      <button type="button" data-vista="vistas">Vistas</button>
+      <button type="button" data-vista="perfil">Perfil</button>
+    </nav>
+  </main>
+
+  
+
+  <dialog id="registro" class="hoja">
+    <form id="formulario-registro">
+      <div class="hoja-encabezado">
+        <img id="registro-poster" alt="">
+        <div>
+          <strong id="registro-titulo"></strong>
+          <span id="registro-detalle"></span>
+        </div>
+      </div>
+
+      <div id="registro-previo" class="previo" hidden>
+        <span id="registro-previo-texto"></span>
+        <button type="button" id="registro-editar-previo" class="enlace-pequeno">Editar ese registro</button>
+      </div>
+
+      <div class="estrellas" id="estrellas" role="group" aria-label="Calificación"></div>
+
+      <label class="campo dato-visualizacion">Fecha
+        <input type="date" id="registro-fecha" required>
+      </label>
+
+      <div class="campo dato-visualizacion">Plataforma
+        <div class="chips" id="registro-plataformas"></div>
+      </div>
+
+      <div class="campo dato-visualizacion" id="campo-grupo">Con quién
+        <div class="chips" id="registro-grupos"></div>
+      </div>
+
+      <div class="campo dato-visualizacion" id="campo-episodio" hidden>Temporada y episodio
+        <div class="fila-selects">
+          <select id="registro-temporada" aria-label="Temporada"></select>
+          <select id="registro-episodio" aria-label="Episodio"></select>
+        </div>
+        <div class="rango" id="rango-episodios" hidden>
+          <span>Hasta el episodio</span>
+          <div class="contador">
+            <button type="button" id="rango-menos" aria-label="Un episodio menos">−</button>
+            <output id="rango-valor" aria-live="polite"></output>
+            <button type="button" id="rango-mas" aria-label="Un episodio más">+</button>
+          </div>
+        </div>
+      </div>
+
+      <details class="mas">
+        <summary>Más detalles</summary>
+        <label class="campo dato-visualizacion">Idioma
+          <select id="registro-idioma">
+            
+          </select>
+        </label>
+        <label class="campo">Reseña (opcional)
+          <textarea id="registro-resena" rows="3"></textarea>
+        </label>
+      </details>
+
+      <p id="registro-error" class="error" role="alert"></p>
+
+      <div class="acciones">
+        <button type="button" id="registro-borrar" class="boton-peligro" hidden>Borrar</button>
+        <button type="button" id="registro-cancelar" class="boton-secundario">Cancelar</button>
+        <button type="submit" id="registro-guardar" class="boton-principal">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <p id="aviso" class="aviso" role="status"></p>
+
+
+  <footer class="creditos">
+    This product uses the TMDB API but is not endorsed or certified by TMDB.
+  </footer>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

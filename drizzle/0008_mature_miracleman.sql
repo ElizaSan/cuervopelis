@@ -1,0 +1,2 @@
+ALTER TABLE "visualizaciones" ADD COLUMN "episodio_fin" smallint;--> statement-breakpoint
+ALTER TABLE "visualizaciones" ADD CONSTRAINT "rango_episodios_valido" CHECK ("visualizaciones"."episodio_fin" IS NULL OR ("visualizaciones"."episodio" IS NOT NULL AND "visualizaciones"."episodio_fin" > "visualizaciones"."episodio"));
